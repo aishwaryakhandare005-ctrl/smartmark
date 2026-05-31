@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            font-size: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Teacher Weekly Schedule</h2>
+<p><b>Subject:</b> {{ teacher_subject }}</p>
+<p><b>Date:</b> {{ today_label }}</p>
+
+<table>
+    <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Class</th>
+        <th>Room</th>
+    </tr>
+
+    {% for day, lectures in weekly.items() %}
+        {% for lec in lectures %}
+        <tr>
+            <td>{{ day }}</td>
+            <td>{{ lec.start_time }} - {{ lec.end_time }}</td>
+            <td>{{ lec.class }}</td>
+            <td>{{ lec.room }}</td>
+        </tr>
+        {% endfor %}
+    {% endfor %}
+</table>
+
+</body>
+</html>
